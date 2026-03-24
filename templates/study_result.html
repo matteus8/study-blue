@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Results — {{ deck.name }}{% endblock %}
+{% block content %}
+<div class="result-box">
+  <h1>Session Complete!</h1>
+  <p class="muted">{{ deck.name }}</p>
+  <br>
+  <div class="big-score">{{ pct }}%</div>
+  <p style="margin:8px 0 4px">{{ correct }} / {{ total }} correct</p>
+  <div class="score-bar-wrap" style="max-width:300px;margin:12px auto 24px">
+    <div class="score-bar" style="width:{{ pct }}%;background:{% if pct >= 80 %}#34a853{% elif pct >= 50 %}#fbbc04{% else %}#ea4335{% endif %}"></div>
+  </div>
+
+  <div class="actions" style="justify-content:center">
+    <a href="{{ url_for('study_setup', deck_id=deck.id) }}" class="btn btn-primary">Study Again</a>
+    {% if failed_count > 0 %}
+    <a href="{{ url_for('study_setup', deck_id=deck.id) }}" class="btn btn-danger">
+      Retry {{ failed_count }} Failed
+    </a>
+    {% endif %}
+    <a href="{{ url_for('deck_detail', deck_id=deck.id) }}" class="btn btn-outline">Back to Deck</a>
+  </div>
+</div>
+
+{% if failed_cards %}
+<section style="max-width:640px;margin:32px auto 0">
+  <h2>Missed Cards <span class="tag tag-failed">{{ failed_count }}</span></h2>
+  <table style="margin-top:12px">
+    <thead><tr><th>Front</th><th>Back</th></tr></thead>
+    <tbody>
+    {% for c in failed_cards %}
+    <tr>
+      <td>{{ c.front }}</td>
+      <td>{{ c.back }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

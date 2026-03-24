@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{% if card %}Edit Card{% else %}New Card{% endif %} — {{ deck.name }}{% endblock %}
+{% block content %}
+<h1>{% if card %}Edit Card{% else %}Add Card{% endif %}</h1>
+<p class="muted">{{ deck.name }}</p>
+<br>
+<div class="form-card">
+  <form method="post">
+    <div class="form-group">
+      <label>Front (Question / Term)</label>
+      <textarea name="front" required placeholder="e.g. What is photosynthesis?">{{ card.front if card else '' }}</textarea>
+    </div>
+    <div class="form-group">
+      <label>Back (Answer / Definition)</label>
+      <textarea name="back" required placeholder="e.g. The process by which plants convert sunlight into energy">{{ card.back if card else '' }}</textarea>
+    </div>
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">{% if card %}Save{% else %}Add Card{% endif %}</button>
+      {% if not card %}
+      <button type="submit" name="add_another" value="1" class="btn btn-outline">Add &amp; Another</button>
+      {% endif %}
+      <a href="{{ url_for('deck_detail', deck_id=deck.id) }}" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

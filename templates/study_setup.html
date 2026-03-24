@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Study Setup — {{ deck.name }}{% endblock %}
+{% block content %}
+<h1>Study: {{ deck.name }}</h1>
+<p class="muted">{{ total_cards }} card{% if total_cards != 1 %}s{% endif %} in deck</p>
+<br>
+<div class="form-card">
+  <form method="post">
+    <div class="form-group">
+      <label>Set Size (how many cards to study)</label>
+      <input type="number" name="size" min="1" max="{{ total_cards }}" value="{{ total_cards }}" required>
+    </div>
+
+    {% if has_failed %}
+    <div class="form-group">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input type="checkbox" name="failed_only" value="1">
+        Study only failed cards from last session
+        <span class="tag tag-failed">{{ failed_count }} failed</span>
+      </label>
+    </div>
+    {% endif %}
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" style="font-size:16px;padding:10px 28px">Start Studying</button>
+      <a href="{{ url_for('deck_detail', deck_id=deck.id) }}" class="btn btn-outline">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

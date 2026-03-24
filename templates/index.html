@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}My Decks — StudyBlue{% endblock %}
+{% block content %}
+<h1>My Decks</h1>
+<p class="muted">{{ decks|length }} deck{% if decks|length != 1 %}s{% endif %}</p>
+
+{% if decks %}
+<div class="deck-grid">
+  {% for d in decks %}
+  <div class="deck-card">
+    <h3>{{ d.name }}</h3>
+    {% if d.description %}<p class="muted">{{ d.description }}</p>{% endif %}
+    <p class="count">{{ d.card_count }} card{% if d.card_count != 1 %}s{% endif %}</p>
+    <div class="actions">
+      <a href="{{ url_for('deck_detail', deck_id=d.id) }}" class="btn btn-outline btn-sm">View</a>
+      {% if d.card_count > 0 %}
+      <a href="{{ url_for('study_setup', deck_id=d.id) }}" class="btn btn-primary btn-sm">Study</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty" style="margin-top:32px">No decks yet. Create one to get started!</p>
+<a href="{{ url_for('new_deck') }}" class="btn btn-primary" style="margin-top:16px">+ Create Deck</a>
+{% endif %}
+{% endblock %}

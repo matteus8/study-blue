@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ deck.name }} — StudyBlue{% endblock %}
+{% block content %}
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+  <h1>{{ deck.name }}</h1>
+  <a href="{{ url_for('edit_deck', deck_id=deck.id) }}" class="btn btn-outline btn-sm">Edit</a>
+  <form method="post" action="{{ url_for('delete_deck', deck_id=deck.id) }}"
+        onsubmit="return confirm('Delete this deck and all its cards?')">
+    <button class="btn btn-danger btn-sm">Delete Deck</button>
+  </form>
+</div>
+{% if deck.description %}<p class="muted" style="margin-top:4px">{{ deck.description }}</p>{% endif %}
+
+<div class="actions" style="margin-top:16px">
+  <a href="{{ url_for('new_card', deck_id=deck.id) }}" class="btn btn-primary">+ Add Card</a>
+  {% if cards %}
+  <a href="{{ url_for('study_setup', deck_id=deck.id) }}" class="btn btn-success">Study</a>
+  {% endif %}
+  <a href="{{ url_for('index') }}" class="btn btn-outline">← All Decks</a>
+</div>
+
+<section>
+  <h2>Cards ({{ cards|length }})</h2>
+  {% if cards %}
+  <table>
+    <thead><tr><th>#</th><th>Front</th><th>Back</th><th></th></tr></thead>
+    <tbody>
+    {% for c in cards %}
+    <tr>
+      <td class="muted">{{ loop.index }}</td>
+      <td>{{ c.front }}</td>
+      <td>{{ c.back }}</td>
+      <td>
+        <div class="actions">
+          <a href="{{ url_for('edit_card', card_id=c.id) }}" class="btn btn-outline btn-sm">Edit</a>
+          <form method="post" action="{{ url_for('delete_card', card_id=c.id) }}"
+                onsubmit="return confirm('Delete this card?')" style="display:inline">
+            <button class="btn btn-danger btn-sm">Del</button>
+          </form>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No cards yet. Add some to get started!</p>
+  {% endif %}
+</section>
+
+{% if scores %}
+<section>
+  <h2>Recent Scores</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Cards</th><th>Correct</th><th>Score</th></tr></thead>
+    <tbody>
+    {% for s in scores %}
+    {% set pct = ((s.correct / s.total) * 100)|int %}
+    <tr>
+      <td>{{ s.session_date }}</td>
+      <td>{{ s.total }}</td>
+      <td>{{ s.correct }}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="score-bar-wrap" style="width:80px">
+            <div class="score-bar" style="width:{{ pct }}%"></div>
+          </div>
+          <span>{{ pct }}%</span>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

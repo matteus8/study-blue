@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Card {{ idx + 1 }}/{{ total }} — {{ deck.name }}{% endblock %}
+{% block content %}
+<div style="max-width:640px;margin:0 auto">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <span class="muted">{{ deck.name }}</span>
+    <span class="muted">{{ idx + 1 }} / {{ total }}</span>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" style="width:{{ ((idx / total) * 100)|int }}%"></div>
+  </div>
+
+  <div class="flashcard-wrap" onclick="flipCard()" id="cardWrap">
+    <div class="flashcard" id="fc">
+      <div class="flashcard-front">{{ card.front }}</div>
+      <div class="flashcard-back">{{ card.back }}</div>
+    </div>
+  </div>
+  <p class="hint" id="hint">Click card to reveal answer</p>
+
+  <div id="btns" style="display:none;margin-top:28px">
+    <div style="display:flex;gap:16px;justify-content:center">
+      <form method="post" action="{{ url_for('study_answer', deck_id=deck.id) }}">
+        <input type="hidden" name="result" value="incorrect">
+        <button class="btn btn-danger" style="font-size:16px;padding:12px 32px">✗ Missed</button>
+      </form>
+      <form method="post" action="{{ url_for('study_answer', deck_id=deck.id) }}">
+        <input type="hidden" name="result" value="correct">
+        <button class="btn btn-success" style="font-size:16px;padding:12px 32px">✓ Got It</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+function flipCard() {
+  document.getElementById('fc').classList.toggle('flipped');
+  document.getElementById('btns').style.display = 'block';
+  document.getElementById('hint').style.display = 'none';
+  document.getElementById('cardWrap').style.cursor = 'default';
+  document.getElementById('cardWrap').onclick = null;
+}
+</script>
+{% endblock %}
