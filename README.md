@@ -12,9 +12,13 @@ A simple flashcard web app built with Flask and SQLite. Create decks, add cards,
 
 ## Running with Docker
 
+Build the image first, then run it:
+
 ```bash
 docker build -t flashcard-app .
+```
 
+```bash
 # Without persistence (data lost on container removal)
 docker run -p 5000:5000 flashcard-app
 
